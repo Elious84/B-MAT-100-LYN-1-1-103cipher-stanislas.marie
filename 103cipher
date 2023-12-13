@@ -61,6 +61,8 @@ def decrypte(message, key):
     mat1 = transmatrice(key, len(key))
     mat2 = transmatrice(message, len(message))
     det = ((mat1[0][0]*mat1[1][1]*mat1[2][2])+(mat1[0][1]*mat1[1][2]*mat1[2][0])+(mat1[1][0]*mat1[2][1]*mat1[0][2]))-((mat1[0][2]*mat1[1][1]*mat1[2][0])+(mat1[0][1]*mat1[1][0]*mat1[2][2])+(mat1[0][0]*mat1[1][2]*mat1[2][1]))
+    if (det == 0):
+        return 84
     mat1 = transposition(mat1)
     mat1 = divmat(mat1, det)
     print("Key matrix:\n")
