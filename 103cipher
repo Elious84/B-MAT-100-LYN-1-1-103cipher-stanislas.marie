@@ -11,7 +11,7 @@ def transmatrice(chaine, z):
     matrice = [[0.00, 0.00, 0.00] for _ in range(z)]
     while x <= t:
         while y <= t/z:
-            matrice[x][y] = int(chaine[i])
+            matrice[x][y] = ord(chaine[i])
             y += 1
             i += 1
         y = 0
@@ -96,21 +96,18 @@ def cipher(argc, argv):
     if (argv[1] == "-h"):
         print("USAGE\n   ./103cipher message key flag\nDESCRIPTION\n   message     a message, made of ASCII characters\n   key         the encryption key, made of ASCII characters\n   flag        0 for the message to be encrypted, 1 to be decrypted")
         return
-
     if (argc != 4):
         return 84
-
     message = argv[1]
     key = argv[2]
-    flag = argv[3]
-
+    flag = int(argv[3])
     if(flag != 0 and flag != 1):
         return 84
     if(flag == 1):
-        print(decrypte(message, key))
+        decrypte(message, key)
         return 0
     if(flag == 0):
-        print(encrypte(message, key))
+        encrypte(message, key)
         return 0
 
 
