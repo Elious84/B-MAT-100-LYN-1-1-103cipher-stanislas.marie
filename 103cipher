@@ -16,56 +16,42 @@ def transmatrice(chaine):
                 matrice[x][y] = 0
     return matrice
 
-def transmatricedec(chaine):
+def transmatriceint(str):
+    chaine = str.split()
     taille_max_chaine = len(chaine)
     place_string = 0
     matrice = [[0, 0, 0] for _ in range(math.ceil(taille_max_chaine/3))]
     for x in range(math.ceil(taille_max_chaine/3)):
         for y in range(3):
             if (place_string < taille_max_chaine):
-                matrice[x][y] = chaine[place_string]
+                matrice[x][y] = int(chaine[place_string])
                 place_string += 1
             else:
                 matrice[x][y] = 0
     return matrice
 
-def transposition(mat):
-    x = mat[0][1]
-    mat[0][1] = mat[1][0]
-    mat[1][0] = x
-    x = mat[1][2]
-    mat[1][2] = mat[2][1]
-    mat[2][1] = x
-    x = mat[0][2]
-    mat[0][2] = mat[2][0]
-    mat[2][0] = x
-    return mat
-
-def divmat(mat, det):
-    mat[0][0] = (mat[1][1] * mat[2][2]) - (mat[1][2] * mat[2][1])
-    mat[1][1] = (mat[0][0] * mat[2][2]) - (mat[0][2] * mat[2][0])
-    mat[2][2] = (mat[0][0] * mat[1][1]) - (mat[0][1] * mat[1][0])
-    mat[0][1] = (mat[1][0] * mat[2][2]) - (mat[2][0] * mat[1][2])
-    mat[1][0] = (mat[0][1] * mat[2][2]) - (mat[0][2] * mat[2][1])
-    mat[1][2] = (mat[0][0] * mat[2][1]) - (mat[2][0] * mat[0][1])
-    mat[2][1] = (mat[0][0] * mat[1][2]) - (mat[1][0] * mat[0][2])
-    mat[0][2] = (mat[1][0] * mat[2][1]) - (mat[0][2] * mat[1][1])
-    mat[2][0] = (mat[0][1] * mat[1][2]) - (mat[1][1] * mat[0][2])
-
-    mat[0][1] = -mat[0][1]
-    mat[1][0] = -mat[1][0]
-    mat[1][2] = -mat[1][2]
-    mat[2][1] = -mat[2][1]
-
-    mat[0][0] = mat[0][0] * det
-    mat[1][1] = mat[1][1] * det
-    mat[2][2] = mat[2][2] * det
-    mat[0][1] = mat[0][1] * det
-    mat[1][0] = mat[1][0] * det
-    mat[1][2] = mat[1][2] * det
-    mat[2][1] = mat[2][1] * det
-    mat[0][2] = mat[0][2] * det
-    mat[2][0] = mat[2][0] * det
+def divmat(mat):
+    a = mat[0][0]
+    b = mat[1][0]
+    c = mat[2][0]
+    d = mat[0][1]
+    e = mat[1][1]
+    f = mat[2][1]
+    g = mat[0][2]
+    h = mat[1][2]
+    i = mat[2][2]
+    det = (-(c*e*g)+(b*f*g)+(c*d*h)-(a*f*h)-(b*d*i)+(a*e*i))
+    if (det == 0):
+        exit (84)
+    mat[0][0] = round(((e*i)-(f*h))/det, 3)
+    mat[1][0] = round(((c*h)-(b*i))/det, 3)
+    mat[2][0] = round(((b*f)-(c*e))/det, 3)
+    mat[0][1] = round(((f*g)-(d*i))/det, 3)
+    mat[1][1] = round(((a*i)-(c*g))/det, 3)
+    mat[2][1] = round(((c*d)-(a*f))/det, 3)
+    mat[0][2] = round(((d*h)-(e*g))/det, 3)
+    mat[1][2] = round(((b*g)-(a*h))/det, 3)
+    mat[2][2] = round(((a*e)-(b*d))/det, 3)
     return mat
 
 def multiply_matrices(mat1, mat2, taille):
@@ -73,22 +59,24 @@ def multiply_matrices(mat1, mat2, taille):
     for i in range(math.ceil(taille/3)):
         for j in range(3):
             for k in range(3):
-                result[i][j] += mat2[i][k] * mat1[k][j]
+                result[i][j] += round(mat2[i][k] * mat1[k][j])
     return result
+
+def trans_in_char(mat, taille):
+    for i in range(math.ceil(taille/3)):
+        for j in range(3):
+            mat[i][j] = chr(mat[i][j])
+    return mat
 
 def decrypte(message, key):
     mat1 = transmatrice(key)
+    mat2 = transmatriceint(message)
+    mat1 = divmat(mat1)
+    print("Key matrix:")
     print(mat1)
-    mat2 = transmatrice(message)
-    det = ((mat1[0][0]*mat1[1][1]*mat1[2][2])+(mat1[0][1]*mat1[1][2]*mat1[2][0])+(mat1[1][0]*mat1[2][1]*mat1[0][2]))-((mat1[0][2]*mat1[1][1]*mat1[2][0])+(mat1[0][1]*mat1[1][0]*mat1[2][2])+(mat1[0][0]*mat1[1][2]*mat1[2][1]))
-    if (det == 0):
-        exit (84)
-    mat1 = transposition(mat1)
-    mat1 = divmat(mat1, det)
-    print("Key matrix:\n")
-    print(mat1)
-    print("\n\nDecrypted message:\n")
-    mat3 = multiply_matrices(mat1, mat2, len(message))
+    print("\nDecrypted message:")
+    mat3 = multiply_matrices(mat1, mat2, len(message.split()))
+    trans_in_char(mat3, len(message.split()))
     print(mat3)
     return mat3
 
