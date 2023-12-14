@@ -3,19 +3,30 @@
 import sys
 import math
 
-def transmatrice(chaine, z):
-    t = len(chaine)
-    x = 0
-    y = 0
-    i = 0
-    matrice = [[0.00, 0.00, 0.00] for _ in range(z)]
-    while x <= t:
-        while y <= t/z:
-            matrice[x][y] = ord(chaine[i])
-            y += 1
-            i += 1
-        y = 0
-        x += 1
+def transmatrice(chaine):
+    taille_max_chaine = len(chaine)
+    place_string = 0
+    matrice = [[0, 0, 0] for _ in range(math.ceil(taille_max_chaine/3))]
+    for x in range(math.ceil(taille_max_chaine/3)):
+        for y in range(3):
+            if (place_string < taille_max_chaine):
+                matrice[x][y] += ord(chaine[place_string])
+                place_string += 1
+            else:
+                matrice[x][y] = 0
+    return matrice
+
+def transmatricedec(chaine):
+    taille_max_chaine = len(chaine)
+    place_string = 0
+    matrice = [[0, 0, 0] for _ in range(math.ceil(taille_max_chaine/3))]
+    for x in range(math.ceil(taille_max_chaine/3)):
+        for y in range(3):
+            if (place_string < taille_max_chaine):
+                matrice[x][y] = chaine[place_string]
+                place_string += 1
+            else:
+                matrice[x][y] = 0
     return matrice
 
 def transposition(mat):
@@ -57,40 +68,39 @@ def divmat(mat, det):
     mat[2][0] = mat[2][0] * det
     return mat
 
+def multiply_matrices(mat1, mat2, taille):
+    result = [[0, 0, 0] for _ in range(math.ceil(taille/3))]
+    for i in range(math.ceil(taille/3)):
+        for j in range(3):
+            for k in range(3):
+                result[i][j] += mat2[i][k] * mat1[k][j]
+    return result
+
 def decrypte(message, key):
-    mat1 = transmatrice(key, len(key))
-    mat2 = transmatrice(message, len(message))
+    mat1 = transmatrice(key)
+    print(mat1)
+    mat2 = transmatrice(message)
     det = ((mat1[0][0]*mat1[1][1]*mat1[2][2])+(mat1[0][1]*mat1[1][2]*mat1[2][0])+(mat1[1][0]*mat1[2][1]*mat1[0][2]))-((mat1[0][2]*mat1[1][1]*mat1[2][0])+(mat1[0][1]*mat1[1][0]*mat1[2][2])+(mat1[0][0]*mat1[1][2]*mat1[2][1]))
     if (det == 0):
-        return 84
+        exit (84)
     mat1 = transposition(mat1)
     mat1 = divmat(mat1, det)
     print("Key matrix:\n")
     print(mat1)
     print("\n\nDecrypted message:\n")
-    z = len(message)
-    result = [[0.00, 0.00, 0.00] for _ in range(z)]
-    for i in range(3):
-        for j in range(z):
-            for k in range(3):
-                result[i][j] += mat1[i][k] * mat2[k][j]
-                print(result[i][j])
-    return mat1
+    mat3 = multiply_matrices(mat1, mat2, len(message))
+    print(mat3)
+    return mat3
 
 def encrypte(message, key):
-    mat1 = transmatrice(key, len(key))
-    mat2 = transmatrice(message, len(message))
-    print("Key matrix:\n")
+    mat1 = transmatrice(key)
+    mat2 = transmatrice(message)
+    print("Key matrix:")
     print(mat1)
-    print("\n\nEncrypted message:\n")
-    z = len(message)
-    result = [[0.00, 0.00, 0.00] for _ in range(z)]
-    for i in range(3):
-        for j in range(z):
-            for k in range(3):
-                result[i][j] += mat1[i][k] * mat2[k][j]
-                print(result[i][j])
-    return mat1
+    print("\nEncrypted message:")
+    mat3 = multiply_matrices(mat1, mat2, len(message))
+    print(mat3)
+    return mat3
 
 def cipher(argc, argv):
     if(argc == 1):
