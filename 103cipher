@@ -3,6 +3,21 @@
 import sys
 import math
 
+def print_mat(mat, taille):
+    for i in range(math.ceil(taille/3)):
+        for j in range(3):
+            print(mat[i][j], end='')
+            print(" ", end='')
+    return mat
+
+def print_mat_key(mat, taille):
+    for i in range(math.ceil(taille/3)):
+        for j in range(3):
+            print(mat[i][j], end='')
+            print(" ", end='')
+        print()
+    return mat
+
 def transmatrice(chaine):
     taille_max_chaine = len(chaine)
     place_string = 0
@@ -62,10 +77,18 @@ def multiply_matrices(mat1, mat2, taille):
                 result[i][j] += round(mat2[i][k] * mat1[k][j])
     return result
 
-def trans_in_char(mat, taille):
+def multiply_matrices_dec(mat1, mat2, taille):
+    result = [[0, 0, 0] for _ in range(math.ceil(taille/3))]
+    for j in range(3):
+        for i in range(math.ceil(taille/3)):
+            for k in range(3):
+                result[i][j] += abs(math.ceil(mat1[k][j] * mat2[i][k]))
+    return result
+
+def print_mat_char(mat, taille):
     for i in range(math.ceil(taille/3)):
         for j in range(3):
-            mat[i][j] = chr(mat[i][j])
+            print(chr(mat[i][j]), end='')
     return mat
 
 def decrypte(message, key):
@@ -73,21 +96,20 @@ def decrypte(message, key):
     mat2 = transmatriceint(message)
     mat1 = divmat(mat1)
     print("Key matrix:")
-    print(mat1)
+    print_mat_key(mat1, len(key))
     print("\nDecrypted message:")
-    mat3 = multiply_matrices(mat1, mat2, len(message.split()))
-    trans_in_char(mat3, len(message.split()))
-    print(mat3)
+    mat3 = multiply_matrices_dec(mat1, mat2, len(message.split()))
+    print_mat_char(mat3, len(message.split()))
     return mat3
 
 def encrypte(message, key):
     mat1 = transmatrice(key)
     mat2 = transmatrice(message)
     print("Key matrix:")
-    print(mat1)
+    print_mat_key(mat1, len(key))
     print("\nEncrypted message:")
     mat3 = multiply_matrices(mat1, mat2, len(message))
-    print(mat3)
+    print_mat(mat3, len(message))
     return mat3
 
 def cipher(argc, argv):
