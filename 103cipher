@@ -7,14 +7,15 @@ def print_mat(mat, taille):
     for i in range(math.ceil(taille/3)):
         for j in range(3):
             print(mat[i][j], end='')
-            print(" ", end='')
+            if (i != math.ceil(taille/3)-1 or j != 2):
+                print(" ", end='')
     return mat
 
 def print_mat_key(mat, taille):
     for i in range(math.ceil(taille/3)):
         for j in range(3):
             print(mat[i][j], end='')
-            print(" ", end='')
+            print("\t", end='')
         print()
     return mat
 
