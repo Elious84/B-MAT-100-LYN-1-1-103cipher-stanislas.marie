@@ -130,6 +130,7 @@ def cipher(argc, argv):
         exit (0)
     if(flag == 0):
         encrypte(message, key)
+        print('')
         exit (0)
 
 
